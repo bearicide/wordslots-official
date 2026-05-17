@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#08040f" />
+  <title>MATTBEAR - Word$lots Admin</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap");
+
+    :root {
+      --bg: #08040f;
+      --panel: rgba(18, 10, 34, 0.92);
+      --panel-2: rgba(11, 8, 22, 0.96);
+      --text: #f7f4ff;
+      --muted: #b8aed7;
+      --pink: #ff3bd7;
+      --cyan: #24f6ff;
+      --green: #66ff99;
+      --yellow: #ffe25a;
+      --red: #ff4d6d;
+      --purple: #9a5cff;
+      --line: rgba(255, 255, 255, 0.16);
+      --radius: 18px;
+      --font-main: "Orbitron", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 20% 8%, rgba(255, 59, 215, 0.2), transparent 28rem),
+        radial-gradient(circle at 80% 18%, rgba(36, 246, 255, 0.16), transparent 26rem),
+        linear-gradient(180deg, #0c0618, var(--bg));
+      color: var(--text);
+      font-family: var(--font-main);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black 0%, transparent 92%);
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    .wrap {
+      width: min(100%, 1180px);
+      margin: 0 auto;
+      padding: clamp(0.65rem, 1.8vw, 1.15rem);
+    }
+
+    .hero,
+    .card {
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, var(--panel), var(--panel-2));
+      border-radius: var(--radius);
+      box-shadow: 0 16px 55px rgba(0,0,0,0.36), inset 0 0 24px rgba(255,255,255,0.04);
+      padding: clamp(0.85rem, 2vw, 1.15rem);
+    }
+
+    .hero {
+      margin-bottom: 0.85rem;
+    }
+
+    .kicker {
+      color: var(--green);
+      font-size: clamp(0.68rem, 1.6vw, 0.82rem);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 0.2rem 0;
+      font-size: clamp(2rem, 7vw, 4.6rem);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff3030, #ffb238, #ffe25a, #66ff99, #24f6ff, #9a5cff, #ff3bd7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(255,59,215,0.45));
+    }
+
+    h2 {
+      margin: 0 0 0.65rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+    }
+
+    p,
+    li,
+    label,
+    .small {
+      color: var(--muted);
+      line-height: 1.48;
+      font-size: clamp(0.7rem, 1.75vw, 0.86rem);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .wide { grid-column: 1 / -1; }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.62rem 0.68rem;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      color: #08040f;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: clamp(0.66rem, 1.85vw, 0.84rem);
+      line-height: 1.08;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.24);
+      touch-action: manipulation;
+    }
+
+    .green { background: linear-gradient(135deg, var(--green), #dbffe5); }
+    .rainbow { background: linear-gradient(135deg, #ff4d6d, #ffe25a, #24f6ff); }
+    .red { background: linear-gradient(135deg, var(--red), #ffd6df); }
+    .yellow { background: linear-gradient(135deg, var(--yellow), #fff6bd); }
+    .cyan { background: linear-gradient(135deg, var(--cyan), #dffcff); }
+    .purple { background: linear-gradient(135deg, var(--purple), #eddfff); }
+    .dark { background: linear-gradient(135deg, #262034, #6f5a99); color: var(--text); }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.5rem;
+      align-items: end;
+      margin-top: 0.55rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border-radius: 12px;
+      padding: 0.62rem;
+      color: var(--text);
+      background: #110b20;
+      border: 1px solid var(--line);
+      outline: none;
+      font-size: clamp(0.7rem, 1.7vw, 0.86rem);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: normal;
+    }
+
+    .status {
+      margin-top: 0.65rem;
+      border: 1px solid rgba(255,226,90,0.28);
+      border-radius: 14px;
+      background: rgba(255,226,90,0.08);
+      color: var(--yellow);
+      padding: 0.7rem;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      font-size: clamp(0.68rem, 1.75vw, 0.84rem);
+      line-height: 1.35;
+    }
+
+    .kv {
+      display: grid;
+      gap: 0.38rem;
+      margin-top: 0.55rem;
+    }
+
+    .kv div,
+    .payline-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 0.5rem;
+      padding: 0.5rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.055);
+      font-size: clamp(0.62rem, 1.65vw, 0.76rem);
+      line-height: 1.35;
+    }
+
+    .kv strong,
+    .payline-row strong {
+      color: var(--yellow);
+      overflow-wrap: anywhere;
+    }
+
+    .danger {
+      border-color: rgba(255,77,109,0.4);
+      background: rgba(255,77,109,0.09);
+    }
+
+    .portal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      justify-content: center;
+      margin: 0.75rem 0;
+    }
+
+    .link-pill {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      padding: 0.6rem 0.8rem;
+      font-weight: 800;
+      font-size: clamp(0.68rem, 1.7vw, 0.82rem);
+    }
+
+    code {
+      color: var(--green);
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 430px) {
+      .btn-grid { grid-template-columns: 1fr; }
+      .kv div,
+      .payline-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">MATTBEAR / Word$lots control room</div>
+      <h1>Admin Panel</h1>
+      <p>Local browser tools for testing, resets, payline review, build checks, cache cleanup, and future force-spin hooks. This is a light utility panel, not real authentication. The lock is there to keep casual raccoons out of the wires.</p>
+    </header>
+
+    <nav class="portal-nav" aria-label="Admin links">
+      <a class="link-pill" href="index.html">🎰 Game</a>
+      <a class="link-pill" href="admin.html?key=mattbear">🔓 Unlock Admin</a>
+      <a class="link-pill" href="https://github.com/bearicide/wordslots-official" target="_blank" rel="noopener">🧾 Repo</a>
+    </nav>
+
+    <section class="grid" id="lockedView">
+      <div class="card wide">
+        <h2>Locked</h2>
+        <p>Add <code>?key=mattbear</code> to the URL to open the admin tools.</p>
+        <div class="field-row">
+          <input id="keyInput" placeholder="Admin key" autocomplete="off" />
+          <button class="btn cyan" type="button" id="unlockBtn">Unlock</button>
+        </div>
+        <div class="status" id="lockStatus">Waiting for key.</div>
+      </div>
+    </section>
+
+    <section class="grid" id="adminView" hidden>
+      <div class="card">
+        <h2>Build State</h2>
+        <div class="kv" id="stateReadout"></div>
+        <div class="btn-grid">
+          <button class="btn cyan" id="refreshStateBtn" type="button">Refresh State</button>
+          <button class="btn yellow" id="exportStateBtn" type="button">Export State</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Economy Tools</h2>
+        <label for="coinInput">Set coin balance</label>
+        <div class="field-row">
+          <input id="coinInput" inputmode="numeric" value="50000" />
+          <button class="btn green" id="setCoinsBtn" type="button">Set Coins</button>
+        </div>
+        <label for="freeSpinInput">Set free spins</label>
+        <div class="field-row">
+          <input id="freeSpinInput" inputmode="numeric" value="0" />
+          <button class="btn purple" id="setFreeSpinsBtn" type="button">Set Free</button>
+        </div>
+        <div class="btn-grid">
+          <button class="btn yellow" id="resetDefaultBtn" type="button">Reset Defaults</button>
+          <button class="btn red" id="clearProgressBtn" type="button">Clear Progress</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Force Test Result Plan</h2>
+        <p>Stores a requested test result in <code>localStorage</code>. The game can read <code>wsForceResult</code> later when force-spin hooks are connected.</p>
+        <select id="forceSelect">
+          <option value="NONE">No forced result</option>
+          <option value="WORD">Force WORD</option>
+          <option value="PLAY">Force PLAY</option>
+          <option value="WORD_PLAY">Force WORD + PLAY jackpot</option>
+          <option value="WILD3">Force WILD BEAR x3</option>
+          <option value="BONUS3">Force FX/BONUS x3</option>
+          <option value="MATTBEAR3">Force MATTBEAR x3</option>
+          <option value="HEADPHONES3">Force HEADPHONES x3</option>
+          <option value="PAIR_WILD">Force Pair + Wild</option>
+          <option value="NOWIN">Force No Win</option>
+        </select>
+        <div class="btn-grid">
+          <button class="btn rainbow" id="saveForceBtn" type="button">Save Force</button>
+          <button class="btn dark" id="clearForceBtn" type="button">Clear Force</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Cache / PWA Cleanup</h2>
+        <p>Use this when Android or GitHub Pages keeps loading a stale build like a stubborn little haunted toaster.</p>
+        <div class="btn-grid">
+          <button class="btn cyan" id="clearCachesBtn" type="button">Clear Caches</button>
+          <button class="btn red" id="unregisterSwBtn" type="button">Unregister SW</button>
+        </div>
+      </div>
+
+      <div class="card wide">
+        <h2>Payline Check</h2>
+        <p>Current 4x4 payline map. These are valid cell indexes from <code>0</code> to <code>15</code>. No out-of-range cells. No broken rows. No wizard accounting.</p>
+        <div id="paylineList"></div>
+      </div>
+
+      <div class="card wide">
+        <h2>Import / Export State JSON</h2>
+        <textarea id="stateBox" spellcheck="false"></textarea>
+        <div class="btn-grid">
+          <button class="btn green" id="importStateBtn" type="button">Import State</button>
+          <button class="btn dark" id="copyStateBtn" type="button">Copy JSON</button>
+        </div>
+      </div>
+
+      <div class="card wide danger">
+        <h2>Maintenance Notes</h2>
+        <ul>
+          <li>Admin file added as <code>/admin.html</code>.</li>
+          <li>Future game file should read <code>wsForceResult</code> for forced test spins.</li>
+          <li>Future game file should include a <code>Show Lines</code> toggle and SVG/canvas payline overlay.</li>
+          <li>Use <code>wsCoins</code>, <code>wsBetIndex</code>, and <code>wsFreeSpins</code> consistently between game/admin.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="status" id="status">Admin panel loaded.</div>
+  </main>
+
+  <script>
+    const GAME_VERSION = "1.0.24-official-admin";
+    const CACHE_VERSION = "wordslots-official-v1.0.24-admin";
+    const STARTING_COINS = 50000;
+    const LINES = 12;
+    const BETS = [10, 20, 50, 100, 200, 500, 1000];
+    const paylines = [
+      [0,1,2,3], [4,5,6,7], [8,9,10,11], [12,13,14,15],
+      [0,4,8,12], [1,5,9,13], [2,6,10,14], [3,7,11,15],
+      [0,5,10,15], [3,6,9,12], [0,1,5,6], [9,10,14,15]
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const unlocked = params.get("key") === "mattbear";
+
+    function setStatus(message) {
+      $("status").textContent = message;
+    }
+
+    function unlock() {
+      $("lockedView").hidden = true;
+      $("adminView").hidden = false;
+      renderState();
+      renderPaylines();
+      setStatus("Admin unlocked.");
+    }
+
+    function getState() {
+      return {
+        gameVersion: GAME_VERSION,
+        cacheVersion: CACHE_VERSION,
+        coins: Number(localStorage.getItem("wsCoins") || STARTING_COINS),
+        betIndex: Number(localStorage.getItem("wsBetIndex") || 0),
+        lineBet: BETS[Number(localStorage.getItem("wsBetIndex") || 0)] || BETS[0],
+        totalBet: (BETS[Number(localStorage.getItem("wsBetIndex") || 0)] || BETS[0]) * LINES,
+        freeSpins: Number(localStorage.getItem("wsFreeSpins") || 0),
+        forceResult: localStorage.getItem("wsForceResult") || "NONE",
+        savedAt: new Date().toISOString()
+      };
+    }
+
+    function renderState() {
+      const state = getState();
+      $("stateReadout").innerHTML = Object.entries(state)
+        .map(([key, value]) => `<div><span>${key}</span><strong>${value}</strong></div>`)
+        .join("");
+      $("stateBox").value = JSON.stringify(state, null, 2);
+      $("coinInput").value = state.coins;
+      $("freeSpinInput").value = state.freeSpins;
+      $("forceSelect").value = state.forceResult;
+    }
+
+    function renderPaylines() {
+      const list = $("paylineList");
+      list.innerHTML = paylines.map((line, index) => {
+        const valid = line.length === 4 && line.every(cell => Number.isInteger(cell) && cell >= 0 && cell <= 15);
+        return `<div class="payline-row"><span>Line ${index + 1}: ${line.join(" → ")}</span><strong>${valid ? "VALID" : "CHECK"}</strong></div>`;
+      }).join("");
+    }
+
+    function setNumberKey(key, value) {
+      const parsed = Number(value);
+      if (!Number.isFinite(parsed) || parsed < 0) {
+        setStatus(`Invalid value for ${key}.`);
+        return;
+      }
+      localStorage.setItem(key, String(Math.floor(parsed)));
+      renderState();
+      setStatus(`${key} updated.`);
+    }
+
+    async function clearCaches() {
+      if (!("caches" in window)) {
+        setStatus("Cache API not available in this browser.");
+        return;
+      }
+      const keys = await caches.keys();
+      await Promise.all(keys.map(key => caches.delete(key)));
+      setStatus(`Cleared ${keys.length} cache bucket(s).`);
+    }
+
+    async function unregisterSw() {
+      if (!("serviceWorker" in navigator)) {
+        setStatus("Service worker API not available.");
+        return;
+      }
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(reg => reg.unregister()));
+      setStatus(`Unregistered ${regs.length} service worker(s).`);
+    }
+
+    function importState() {
+      try {
+        const state = JSON.parse($("stateBox").value);
+        if (state.coins !== undefined) localStorage.setItem("wsCoins", String(Number(state.coins)));
+        if (state.betIndex !== undefined) localStorage.setItem("wsBetIndex", String(Number(state.betIndex)));
+        if (state.freeSpins !== undefined) localStorage.setItem("wsFreeSpins", String(Number(state.freeSpins)));
+        if (state.forceResult !== undefined) localStorage.setItem("wsForceResult", String(state.forceResult));
+        renderState();
+        setStatus("State imported.");
+      } catch (error) {
+        setStatus("Invalid JSON. Import failed.");
+      }
+    }
+
+    $("unlockBtn").addEventListener("click", () => {
+      if ($("keyInput").value.trim() === "mattbear") {
+        history.replaceState(null, "", "admin.html?key=mattbear");
+        unlock();
+      } else {
+        $("lockStatus").textContent = "Wrong key.";
+      }
+    });
+
+    $("refreshStateBtn").addEventListener("click", renderState);
+    $("exportStateBtn").addEventListener("click", () => { renderState(); setStatus("State exported to JSON box."); });
+    $("setCoinsBtn").addEventListener("click", () => setNumberKey("wsCoins", $("coinInput").value));
+    $("setFreeSpinsBtn").addEventListener("click", () => setNumberKey("wsFreeSpins", $("freeSpinInput").value));
+    $("resetDefaultBtn").addEventListener("click", () => {
+      localStorage.setItem("wsCoins", String(STARTING_COINS));
+      localStorage.setItem("wsBetIndex", "0");
+      localStorage.setItem("wsFreeSpins", "0");
+      localStorage.setItem("wsForceResult", "NONE");
+      renderState();
+      setStatus("Defaults restored.");
+    });
+    $("clearProgressBtn").addEventListener("click", () => {
+      localStorage.removeItem("wsCoins");
+      localStorage.removeItem("wsBetIndex");
+      localStorage.removeItem("wsFreeSpins");
+      localStorage.removeItem("wsForceResult");
+      renderState();
+      setStatus("Progress cleared for this browser.");
+    });
+    $("saveForceBtn").addEventListener("click", () => {
+      localStorage.setItem("wsForceResult", $("forceSelect").value);
+      renderState();
+      setStatus(`Force result saved: ${$("forceSelect").value}`);
+    });
+    $("clearForceBtn").addEventListener("click", () => {
+      localStorage.setItem("wsForceResult", "NONE");
+      renderState();
+      setStatus("Force result cleared.");
+    });
+    $("clearCachesBtn").addEventListener("click", clearCaches);
+    $("unregisterSwBtn").addEventListener("click", unregisterSw);
+    $("importStateBtn").addEventListener("click", importState);
+    $("copyStateBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("stateBox").value);
+      setStatus("State JSON copied.");
+    });
+
+    if (unlocked) unlock();
+  </script>
+</body>
+</html>
